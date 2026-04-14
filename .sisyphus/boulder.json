@@ -1,0 +1,110 @@
+{
+  "active_plan": "/Users/will/Jobs/projects/labs/hermes-webhook-receiver/.sisyphus/plans/hermes-webhook-receiver-init.md",
+  "started_at": "2026-04-14T01:32:27.322Z",
+  "session_ids": [
+    "ses_27669ea2effex8vmPpBhM3AZ2q",
+    "ses_2765f2622ffeQwIlzsOtlseUZj",
+    "ses_2765f261fffetnb405x7MnAbhh",
+    "ses_2765f2606ffep4YQ8Lgm8Yb5d0"
+  ],
+  "session_origins": {
+    "ses_27669ea2effex8vmPpBhM3AZ2q": "direct",
+    "ses_2765f2622ffeQwIlzsOtlseUZj": "appended",
+    "ses_2765f261fffetnb405x7MnAbhh": "appended",
+    "ses_2765f2606ffep4YQ8Lgm8Yb5d0": "appended"
+  },
+  "plan_name": "hermes-webhook-receiver-init",
+  "agent": "atlas",
+  "task_sessions": {
+    "todo:1": {
+      "task_key": "todo:1",
+      "task_label": "1",
+      "task_title": "Bootstrap Hono TypeScript project scaffold",
+      "session_id": "ses_2765e3a03ffeUYMg69D8hzIiwL",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-14T01:37:23.298Z"
+    },
+    "todo:2": {
+      "task_key": "todo:2",
+      "task_label": "2",
+      "task_title": "Add runtime config and project guardrails",
+      "session_id": "ses_2765ab0fcffeQJLQRJx51UaOAL",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-14T01:41:29.932Z"
+    },
+    "todo:3": {
+      "task_key": "todo:3",
+      "task_label": "3",
+      "task_title": "Define failing webhook contract tests",
+      "session_id": "ses_276563b02ffeGdaWzD8Rf6q8w4",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-14T01:46:04.614Z"
+    },
+    "todo:4": {
+      "task_key": "todo:4",
+      "task_label": "4",
+      "task_title": "Implement normalization envelope layer",
+      "session_id": "ses_276525a03ffeGJ0Kjlp3sYX6WS",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-14T01:50:49.182Z"
+    },
+    "todo:5": {
+      "task_key": "todo:5",
+      "task_label": "5",
+      "task_title": "Implement sink abstraction and stdout sink",
+      "session_id": "ses_2764f5e93ffe2diZjBD5WCLTni",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-14T01:53:43.933Z"
+    },
+    "todo:6": {
+      "task_key": "todo:6",
+      "task_label": "6",
+      "task_title": "Implement webhook route and HTTP error handling",
+      "session_id": "ses_2764c6b31ffeKibRcCxQCQuwTQ",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-low",
+      "updated_at": "2026-04-14T01:58:18.916Z"
+    },
+    "todo:7": {
+      "task_key": "todo:7",
+      "task_label": "7",
+      "task_title": "Add server entrypoints and containerization",
+      "session_id": "ses_27648bb83ffeSo3L2grA9hlIPi",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-14T02:01:21.460Z"
+    },
+    "todo:8": {
+      "task_key": "todo:8",
+      "task_label": "8",
+      "task_title": "Add Hermes plugin sample folder",
+      "session_id": "ses_276461fc0ffeeV7yL49ug3nzlA",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-low",
+      "updated_at": "2026-04-14T02:06:12.740Z"
+    },
+    "todo:10": {
+      "task_key": "todo:10",
+      "task_label": "10",
+      "task_title": "Author README and AGENTS.md",
+      "session_id": "ses_276402500ffeJ6tcuwPFBFW5U6",
+      "agent": "Sisyphus-Junior",
+      "category": "writing",
+      "updated_at": "2026-04-14T02:10:44.897Z"
+    },
+    "final-wave:f1": {
+      "task_key": "final-wave:f1",
+      "task_label": "F1",
+      "task_title": "Plan Compliance Audit — oracle",
+      "session_id": "ses_27552f5e9ffecKINavF7H49eVY",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-14T06:28:59.563Z"
+    }
+  }
+}

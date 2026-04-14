@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: Hermes Webhook Receiver
+  description: |
+    A focused receiver for events originating from Hermes agents. 
+    Accepts payloads, normalizes them into a best-effort envelope, and logs them to stdout.
+    
+    **Security Warning**: This version (v1) contains no authentication and is intended for 
+    local-network or internal-use only (e.g., container-to-host delivery).
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+paths:
+  /webhooks/hermes/events:
+    post:
+      summary: Receive a Hermes event
+      description: |
+        Accepts a JSON object payload from a Hermes hook. 
+        The receiver is intentionally tolerant; it accepts any valid JSON object 
+        and extracts known fields on a best-effort basis. Unknown fields are 
+        preserved in the internal raw payload.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              properties:
+                eventType:
+                  type: string
+                  description: The type of event (e.g., post_tool_call, on_message).
+                sessionId:
+                  type: string
+                  description: Unique identifier for the agent session.
+                taskId:
+                  type: string
+                  description: Unique identifier for a specific task within a session.
+                toolName:
+                  type: string
+                  description: Name of the tool being called, if applicable.
+                timestamp:
+                  type: string
+                  format: date-time
+                  description: ISO 8601 timestamp from the source.
+            examples:
+              tool_call:
+                summary: A tool call event
+                value:
+                  eventType: post_tool_call
+                  sessionId: ses_123
+                  toolName: search
+                  timestamp: "2026-04-14T12:00:00Z"
+                  payload:
+                    query: "current weather"
+              message:
+                summary: A simple message event
+                value:
+                  eventType: on_message
+                  sessionId: ses_456
+                  content: "Hello from Hermes"
+      responses:
+        '202':
+          description: Event accepted and written to the log sink.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - accepted
+                  - eventType
+                  - correlationId
+                properties:
+                  accepted:
+                    type: boolean
+                    enum: [true]
+                  eventType:
+                    type: string
+                  correlationId:
+                    type: string
+                    description: The session ID, task ID, or a generated request ID used for tracking.
+              example:
+                accepted: true
+                eventType: post_tool_call
+                correlationId: ses_123
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  responses:
+    BadRequest:
+      description: Malformed JSON.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: invalid_json
+    PayloadTooLarge:
+      description: Payload exceeds the configured maximum size (default 256 KiB).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: payload_too_large
+    UnsupportedMediaType:
+      description: Content-Type must be application/json.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: content_type_must_be_application_json
+    UnprocessableEntity:
+      description: Request body is not a JSON object.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: json_object_required
+    InternalServerError:
+      description: Failed to write event to the output sink.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: sink_failure
+  schemas:
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

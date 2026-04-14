@@ -1,0 +1,4 @@
+name: hermes-webhook-plugin
+version: 0.1.0
+description: Sample Hermes plugin that forwards hook events to a local webhook receiver.
+entrypoint: __init__.py
